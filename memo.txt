@@ -1,0 +1,47 @@
+# Créer un environnement virtuel
+python -m venv venv
+
+# Activer l’environnement
+# Windows
+venv\Scripts\activate
+
+
+python -m pip install --upgrade pip
+pip install wheel setuptools
+
+#creer requirements.txt
+touch requirements.txt
+
+
+
+#============================= Lancer FastAPI
+uvicorn app.main:app --reload
+
+pip install -U langchain-openai langchain-anthropic
+
+======================================
+
+SearchAIED/
+├── app/
+│   ├── main.py
+│   ├── config.py
+│   ├── schemas/
+│   ├── routers/
+│   ├── services/
+│   │   ├── rag_service.py
+│   │   ├── web_search_service.py
+│   │   └── agents/
+│   │       ├── graph.py
+│   │       ├── nodes.py
+│   │       └── tools.py
+│   └── utils/
+├── tests/
+├── notebooks/
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   └── chroma/
+├── requirements.txt
+├── README.md
+├── .env
+└── .gitignore

@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv/
+venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Données sensibles / volumineuses
+data/raw/
+data/chroma/
+
+# Jupyter
+.ipynb_checkpoints/
