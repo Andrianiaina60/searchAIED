@@ -1,9 +1,13 @@
 # Créer un environnement virtuel
-python -m venv venv
+sudo apt update
+sudo apt install python3.12-venv
+
+python3 -m venv .venv
+
 
 # Activer l’environnement
-# Windows
-venv\Scripts\activate
+source .venv/bin/activate
+
 
 
 python -m pip install --upgrade pip
@@ -23,25 +27,48 @@ pip install -U langchain-openai langchain-anthropic
 
 SearchAIED/
 ├── app/
-│   ├── main.py
-│   ├── config.py
+│   ├── __init__.py
+│   ├── main.py                 # FastAPI app
+│   ├── config.py               # Chargement .env
+│   ├── dependencies.py
+│   │
+│   ├── api/
+│   │   └── v1/
+│   │       ├── router.py
+│   │       └── endpoints/
+│   │           ├── chat.py
+│   │           ├── agent.py        # ← endpoint principal pour l'agent
+│   │           ├── documents.py
+│   │           └── health.py
+│   │
+│   ├── agents/                  # ← LangGraph ici
+│   │   ├── state.py
+│   │   ├── nodes.py             # retrieve, web_search, generate, decide_to_search...
+│   │   ├── tools.py             # @tool pour recherche web
+│   │   └── graph.py             # construction du graphe
+│   │
+│   ├── rag/
+│   ├── vectorstore/
+│   ├── llm/
 │   ├── schemas/
-│   ├── routers/
-│   ├── services/
-│   │   ├── rag_service.py
-│   │   ├── web_search_service.py
-│   │   └── agents/
-│   │       ├── graph.py
-│   │       ├── nodes.py
-│   │       └── tools.py
 │   └── utils/
-├── tests/
-├── notebooks/
+│
 ├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── chroma/
-├── requirements.txt
-├── README.md
+│   └── chroma_db/               # persistance Chroma locale
+│
+├── scripts/
+├── tests/
 ├── .env
-└── .gitignore
+├── requirements.txt
+└── README.md
+=================================================
+Résumé du workflow complet :
+=================================================
+Stocker les documents → data/
+Préparer les documents → rag_service.py
+Créer embeddings → ChromaDB
+Créer agent → recommendation_service.py / agents/nodes.py
+Ajouter mémoire et outils → agents/tools.py / graph.py
+Exposer endpoint → routers/recommendations.py
+Tester → tests/
+Passer en production → .env, logging, déploiement
